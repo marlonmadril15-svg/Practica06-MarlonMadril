@@ -17,15 +17,19 @@ public class logic_view_principal implements ActionListener {
 	public void actionPerformed(ActionEvent e) {
 		if (e.getSource() == vp.btn_generar) {
 			vp.txt_resultado.setText("");
+			vp.btn_generar.setEnabled(false);
 			new Thread(new Runnable() {
 				public void run() {
 					try {
-						HiloDocente docente1 = new HiloDocente("DOCENTE 1", vp);
-						docente1.start();
-						docente1.join();
+						for (int i = 1; i <= 5; i++) {
+							HiloDocente docente = new HiloDocente("DOCENTE " + i, vp);
+							docente.start();
+							docente.join();
+						}
 					} catch (InterruptedException ex) {
 						ex.printStackTrace();
 					}
+					vp.btn_generar.setEnabled(true);
 				}
 			}).start();
 		}
