@@ -1,6 +1,7 @@
 package view;
 
 import java.awt.EventQueue;
+import java.awt.Font;
 
 import javax.swing.JButton;
 import javax.swing.JFrame;
@@ -33,7 +34,7 @@ public class view_principal extends JFrame {
 
 	public view_principal() {
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-		setBounds(100, 100, 700, 450);
+		setBounds(100, 100, 1000, 600);
 		setTitle("Notas por docente");
 		contentPane = new JPanel();
 		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
@@ -45,11 +46,12 @@ public class view_principal extends JFrame {
 		contentPane.add(btn_generar);
 
 		JScrollPane scrollPane = new JScrollPane();
-		scrollPane.setBounds(10, 47, 664, 353);
+		scrollPane.setBounds(10, 47, 964, 503);
 		contentPane.add(scrollPane);
 
 		txt_resultado = new JTextArea();
 		txt_resultado.setEditable(false);
+		txt_resultado.setFont(new Font("Monospaced", Font.PLAIN, 12));
 		scrollPane.setViewportView(txt_resultado);
 
 		new logic_view_principal(this);
